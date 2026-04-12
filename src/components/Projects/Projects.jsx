@@ -1,69 +1,111 @@
+import { motion, useInView } from 'framer-motion'
+import { useRef, useState } from 'react'
 import './Projects.css'
 
 const projects = [
   {
-    title: "Personalised Story Generator",
-    desc: "AI-powered story generator built with GPT-Neo-125M and Streamlit. Users input a prompt and get a unique AI-generated story. Deployed on Hugging Face Spaces.",
-    tags: ["Python", "GPT-Neo", "Streamlit", "Hugging Face"],
-    type: "Personal Project",
-    github: "https://github.com/aditivvs03/personalised-story-generator"
+    num: "01",
+    title: "AI Cyber Threat Detection",
+    desc: "Chrome extension using ensemble ML (Random Forest + XGBoost + LSTM) for pre-click URL detection. FastAPI backend on Render, React dashboard, SHAP explainability, Docker.",
+    tags: ["Python", "ML", "FastAPI", "React", "Docker"],
+    type: "Final Year Project",
+    github: "https://github.com/aditivvs03"
   },
   {
+    num: "02",
     title: "Nexus Chat",
-    desc: "Real-time chat application built with React and FastAPI using WebSockets. Features live messaging, user rooms and a clean modern UI.",
+    desc: "Real-time chat application with React + FastAPI + WebSockets. Live messaging, user rooms, and clean modern UI. Built during Prodigy InfoTech internship.",
     tags: ["React", "FastAPI", "WebSockets", "Python"],
     type: "Prodigy InfoTech",
     github: "https://github.com/aditivvs03"
   },
   {
+    num: "03",
     title: "Vibe",
-    desc: "Full stack social media platform with post creation, user authentication, likes and follows. Built with React, Node.js and MongoDB.",
+    desc: "Full stack social media platform — post creation, auth, likes & follows. Built with React, Node.js and MongoDB.",
     tags: ["React", "Node.js", "MongoDB", "Express"],
     type: "Prodigy InfoTech",
     github: "https://github.com/aditivvs03"
   },
   {
-    title: "Customer Churn Analysis",
-    desc: "End-to-end data analysis project analyzing customer retention patterns using Python, with visualizations and an HTML report.",
-    tags: ["Python", "Pandas", "Matplotlib", "Data Analysis"],
-    type: "Future Interns",
-    github: "https://github.com/aditivvs03"
+    num: "04",
+    title: "Personalised Story Generator",
+    desc: "AI-powered story generator using GPT-Neo-125M and Streamlit. Input a prompt, get a unique AI-generated story. Deployed on Hugging Face Spaces.",
+    tags: ["Python", "GPT-Neo", "Streamlit", "Hugging Face"],
+    type: "Personal Project",
+    github: "https://github.com/aditivvs03/personalised-story-generator"
   },
   {
+    num: "05",
     title: "Sales Performance Dashboard",
-    desc: "Interactive Power BI dashboard analyzing business sales performance with KPIs, trend analysis and regional breakdowns.",
+    desc: "Interactive Power BI dashboard analyzing business sales with KPIs, trend analysis and regional breakdowns.",
     tags: ["Power BI", "Data Analytics", "Excel"],
     type: "Future Interns",
     github: "https://github.com/aditivvs03"
   }
 ]
 
-function Projects() {
+function TiltCard({ project, index, inView }) {
+  const cardRef = useRef(null)
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const [hovered, setHovered] = useState(false)
+
+  const handleMouseMove = (e) => {
+    const rect = cardRef.current.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -14
+    setTilt({ x, y })
+  }
+
   return (
-    <section className="projects" id="projects">
+    <motion.div
+      ref={cardRef}
+      className={`project-card ${hovered ? 'hovered' : ''}`}
+      initial={{ opacity: 0, y: 50 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => { setTilt({ x: 0, y: 0 }); setHovered(false) }}
+      style={{ transform: `perspective(800px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)` }}
+    >
+      <div className="card-glow" />
+      <div className="project-num">{project.num}</div>
+      <div className="project-header">
+        <span className="project-type">{project.type}</span>
+        <a href={project.github} target="_blank" rel="noreferrer" className="project-link">↗</a>
+      </div>
+      <h3 className="project-title">{project.title}</h3>
+      <p className="project-desc">{project.desc}</p>
+      <div className="project-tags">
+        {project.tags.map(tag => <span className="project-tag" key={tag}>{tag}</span>)}
+      </div>
+    </motion.div>
+  )
+}
+
+export default function Projects() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-10%' })
+
+  return (
+    <section className="projects" id="projects" ref={ref}>
       <div className="projects-container">
-        <p className="section-tag">// what I've built</p>
-        <h2 className="section-title">Projects</h2>
+        <motion.p className="section-tag"
+          initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}>
+          // what I've built
+        </motion.p>
+        <motion.h2 className="section-title"
+          initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.1 }}>
+          Projects
+        </motion.h2>
         <div className="projects-grid">
-          {projects.map((project, index) => (
-            <div className="project-card" key={index}>
-              <div className="project-header">
-                <span className="project-type">{project.type}</span>
-                <a href={project.github} target="_blank" rel="noreferrer" className="project-link">↗</a>
-              </div>
-              <h3 className="project-title">{project.title}</h3>
-              <p className="project-desc">{project.desc}</p>
-              <div className="project-tags">
-                {project.tags.map(tag => (
-                  <span className="project-tag" key={tag}>{tag}</span>
-                ))}
-              </div>
-            </div>
+          {projects.map((p, i) => (
+            <TiltCard key={i} project={p} index={i} inView={inView} />
           ))}
         </div>
       </div>
     </section>
   )
 }
-
-export default Projects

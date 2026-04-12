@@ -1,67 +1,58 @@
+import { motion, useInView } from 'framer-motion'
+import { useRef } from 'react'
 import './About.css'
 
-function About() {
+const achievements = [
+  { num: "01", title: "Dual Internships", detail: "Full Stack @ Prodigy InfoTech · Data Science @ Future Interns", year: "2026" },
+  { num: "02", title: "AI Cyber Threat Detection", detail: "Final year project — ensemble ML (RF + XGBoost + LSTM) Chrome extension", year: "2026" },
+  { num: "03", title: "9.08 CGPA", detail: "B.E. Information Science & Engineering — BIET, Davangere (VTU)", year: "2023–" },
+  { num: "04", title: "NASSCOM GenAI Hackathon", detail: "EchoVerse — AI audiobook tool using Streamlit, pdfplumber, gTTS", year: "2026" },
+]
+
+export default function About() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-10%' })
+
   return (
-    <section className="about" id="about">
+    <section className="about" id="about" ref={ref}>
       <div className="about-container">
-        <div className="about-left">
-          <p className="section-tag">// about me</p>
-          <h2 className="section-title">Who I Am</h2>
-          <p className="about-text">
-            I'm Aditi Shastry, a 6th semester Information Science and Engineering student at Bapuji Institute of Engineering and Technology, Davangere — with a CGPA of 9.08.
-          </p>
-          <p className="about-text">
-            I've completed dual internships in Full Stack Web Development at Prodigy InfoTech and Data Science & Analytics at Future Interns — building real products, not just tutorials.
-          </p>
-          <p className="about-text">
-            My final year project is an AI-Based Cyber Threat Detection System — a Chrome extension that detects malicious URLs before you click them, using an ensemble of Random Forest, XGBoost and LSTM models.
-          </p>
-          <div className="about-facts">
-            <div className="fact">
-              <span className="fact-number">9.08</span>
-              <span className="fact-label">CGPA</span>
-            </div>
-            <div className="fact">
-              <span className="fact-number">2+</span>
-              <span className="fact-label">Internships</span>
-            </div>
-            <div className="fact">
-              <span className="fact-number">5+</span>
-              <span className="fact-label">Projects</span>
-            </div>
-          </div>
+        <div className="about-top">
+          <motion.p className="section-tag"
+            initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}>
+            // about me
+          </motion.p>
+          <motion.h2 className="section-title"
+            initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1 }}>
+            Who I Am
+          </motion.h2>
+          <motion.p className="about-intro"
+            initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}>
+            6th semester ISE student at BIET, Davangere — building real products across full stack development,
+            data analytics, and AI-powered cybersecurity. I learn by building.
+          </motion.p>
         </div>
-        <div className="about-right">
-          <div className="about-card">
-            <div className="card-item">
-              <span className="card-label">Degree</span>
-              <span className="card-value">B.E. Information Science</span>
-            </div>
-            <div className="card-item">
-              <span className="card-label">University</span>
-              <span className="card-value">VTU</span>
-            </div>
-            <div className="card-item">
-              <span className="card-label">College</span>
-              <span className="card-value">BIET, Davangere</span>
-            </div>
-            <div className="card-item">
-              <span className="card-label">Graduating</span>
-              <span className="card-value">2026</span>
-            </div>
-            <div className="card-item">
-              <span className="card-label">Looking For</span>
-              <span className="card-value">Full Time Roles</span>
-            </div>
-            <div className="card-item">
-              <span className="card-label">Location</span>
-              <span className="card-value">Davangere, Karnataka</span>
-            </div>
-          </div>
+
+        <div className="achievements-list">
+          {achievements.map((a, i) => (
+            <motion.div
+              key={i}
+              className="achievement-row"
+              initial={{ opacity: 0, x: -30 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
+            >
+              <span className="ach-num">{a.num}</span>
+              <div className="ach-content">
+                <h3 className="ach-title">{a.title}</h3>
+                <p className="ach-detail">{a.detail}</p>
+              </div>
+              <span className="ach-year">{a.year}</span>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
   )
 }
-
-export default About

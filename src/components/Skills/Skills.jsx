@@ -1,35 +1,64 @@
+import { motion, useInView } from 'framer-motion'
+import { useRef } from 'react'
 import './Skills.css'
 
-const skills = {
-  "Frontend": ["React", "HTML", "CSS", "JavaScript"],
-  "Backend": ["Node.js", "Express", "FastAPI", "Python"],
-  "Database": ["MongoDB", "SQL"],
-  "Data & Analytics": ["Power BI", "Pandas", "Matplotlib", "Excel"],
-  "DevOps & Tools": ["Docker", "Git", "GitHub", "Render"],
-  "Cyber Security": ["Threat Detection", "SHAP", "XGBoost", "LSTM"]
-}
+const skillGroups = [
+  {
+    category: "Frontend",
+    skills: ["React", "JavaScript", "HTML/CSS", "Vite", "Framer Motion"]
+  },
+  {
+    category: "Backend",
+    skills: ["FastAPI", "Node.js", "Express", "WebSockets", "REST APIs"]
+  },
+  {
+    category: "Data & AI",
+    skills: ["Python", "Pandas", "Scikit-learn", "Power BI", "SHAP", "XGBoost"]
+  },
+  {
+    category: "Tools & Infra",
+    skills: ["Git", "GitHub", "Docker", "Render", "Vercel", "MongoDB"]
+  }
+]
 
-function Skills() {
+export default function Skills() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-10%' })
+
   return (
-    <section className="skills" id="skills">
+    <section className="skills" id="skills" ref={ref}>
       <div className="skills-container">
-        <p className="section-tag">// what I work with</p>
-        <h2 className="section-title">Skills</h2>
+        <motion.p className="section-tag"
+          initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}>
+          // what I work with
+        </motion.p>
+        <motion.h2 className="section-title"
+          initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.1 }}>
+          Skills
+        </motion.h2>
+
         <div className="skills-grid">
-          {Object.entries(skills).map(([category, items]) => (
-            <div className="skill-category" key={category}>
-              <h3 className="category-title">{category}</h3>
-              <div className="skill-tags">
-                {items.map(skill => (
-                  <span className="skill-tag" key={skill}>{skill}</span>
+          {skillGroups.map((group, gi) => (
+            <motion.div key={gi} className="skill-group"
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.2 + gi * 0.1 }}>
+              <h3 className="skill-category">{group.category}</h3>
+              <div className="skill-pills">
+                {group.skills.map((s, si) => (
+                  <motion.span key={si} className="skill-pill"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={inView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ duration: 0.3, delay: 0.3 + gi * 0.1 + si * 0.04 }}>
+                    {s}
+                  </motion.span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
     </section>
   )
 }
-
-export default Skills
