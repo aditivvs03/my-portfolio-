@@ -12,18 +12,21 @@
 .statement-inner {
   position: relative;
   z-index: 1;
-  max-width: 900px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .statement-word {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  /* scales down so it never overflows */
+  font-size: clamp(1.8rem, 6.5vw, 5.5rem);
   font-weight: 800;
-  line-height: 1.05;
-  color: var(--text-primary);
+  line-height: 1.1;
   letter-spacing: -1px;
-  overflow: hidden;
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
 }
 
 .statement-word:nth-child(odd) {
@@ -65,4 +68,5 @@
 
 @media (max-width: 768px) {
   .statement { padding: 6rem 2rem; }
+  .statement-word { font-size: clamp(1.5rem, 8vw, 3rem); white-space: normal; }
 }

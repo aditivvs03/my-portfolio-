@@ -2,9 +2,11 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 6rem;
   position: relative;
   overflow: hidden;
+  gap: 2rem;
 }
 
 .hero-particles {
@@ -27,7 +29,8 @@
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 800px;
+  flex: 1;
+  min-width: 0;
 }
 
 .hero-eyebrow {
@@ -48,15 +51,18 @@
   height: 1px;
   background: var(--accent);
   opacity: 0.6;
+  flex-shrink: 0;
 }
 
+/* Single line name — uses viewport width so it always fits */
 .hero-name {
-  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-size: clamp(2.2rem, 5.5vw, 5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1;
   margin-bottom: 1.5rem;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
   perspective: 600px;
   font-family: 'Syne', sans-serif;
 }
@@ -76,12 +82,13 @@
 
 .name-space {
   display: inline-block;
-  width: 0.35em;
+  width: 0.3em;
+  flex-shrink: 0;
 }
 
 .hero-role-line {
   width: 100%;
-  max-width: 500px;
+  max-width: 480px;
   height: 1px;
   background: linear-gradient(90deg, var(--accent), transparent);
   margin-bottom: 1.5rem;
@@ -89,7 +96,7 @@
 }
 
 .hero-subtitle {
-  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
   color: var(--text-secondary);
   letter-spacing: 1px;
   margin-bottom: 1.2rem;
@@ -98,8 +105,8 @@
 
 .hero-desc-text {
   color: rgba(200, 200, 220, 0.6);
-  font-size: 0.95rem;
-  max-width: 520px;
+  font-size: 0.9rem;
+  max-width: 480px;
   margin-bottom: 2.5rem;
   line-height: 1.9;
 }
@@ -187,6 +194,52 @@
   background: rgba(167,139,250,0.2);
 }
 
+/* ── Doll / Avatar ───────────────────────── */
+.hero-doll-wrap {
+  position: relative;
+  z-index: 1;
+  width: 280px;
+  height: 480px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.doll-glow-ring {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 40px;
+  background: radial-gradient(ellipse, rgba(167,139,250,0.35) 0%, transparent 70%);
+  filter: blur(8px);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) scaleX(1); }
+  50% { opacity: 1; transform: translateX(-50%) scaleX(1.1); }
+}
+
+.doll {
+  position: relative;
+  animation: dollFloat 4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes dollFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+
+/* SVG doll gets a purple glow */
+.doll svg {
+  filter: drop-shadow(0 0 18px rgba(167,139,250,0.5)) drop-shadow(0 0 40px rgba(110,231,247,0.2));
+}
+
+/* ── Scroll hint ─────────────────────────── */
 .hero-scroll-hint {
   position: absolute;
   bottom: 2.5rem;
@@ -218,7 +271,35 @@
   50% { opacity: 1; transform: scaleY(1.1); }
 }
 
+@media (max-width: 1024px) {
+  .hero-doll-wrap { width: 220px; height: 380px; }
+}
+
 @media (max-width: 768px) {
-  .hero { padding: 0 2rem; }
+  .hero { padding: 6rem 2rem 4rem; flex-direction: column; justify-content: center; }
+  .hero-doll-wrap { display: none; }
   .hero-scroll-hint { left: 2rem; }
+  .hero-name { font-size: clamp(2rem, 9vw, 3rem); }
+}
+
+
+/* ── PASTE THIS AT THE BOTTOM OF YOUR Hero.css ── */
+
+/* 💧 Water droplet cursor ripple */
+.cursor-ripple {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.7), rgba(110, 231, 247, 0.3), transparent);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  z-index: 9999;
+  animation: water-drop 0.9s ease-out forwards;
+}
+
+@keyframes water-drop {
+  0%   { transform: translate(-50%, -50%) scale(0);  opacity: 0.8; }
+  60%  { transform: translate(-50%, -50%) scale(5);  opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(8);  opacity: 0;   }
 }
