@@ -4,8 +4,8 @@ import './About.css'
 
 const achievements = [
   { num: "01", title: "Dual Internships", detail: "Full Stack @ Prodigy InfoTech · Data Science @ Future Interns", year: "2026" },
-  { num: "02", title: "AI Cyber Threat Detection", detail: "Final year project — ensemble ML (RF + XGBoost + LSTM) Chrome extension", year: "2026" },
-  { num: "03", title: "9.08 CGPA", detail: "B.E. Information Science & Engineering — BIET, Davangere (VTU)", year: "2023–" },
+  { num: "02", title: "AI Cyber Threat Detection", detail: "Final year project — ensemble ML (RF + XGBoost) + Gemini AI Chrome extension", year: "2026" },
+  { num: "03", title: "9.04 CGPA", detail: "B.E. Information Science & Engineering — BIET, Davangere (VTU)", year: "2023–2027F" },
   { num: "04", title: "NASSCOM GenAI Hackathon", detail: "EchoVerse — AI audiobook tool using Streamlit, pdfplumber, gTTS", year: "2026" },
 ]
 
@@ -29,7 +29,7 @@ export default function About() {
           <motion.p className="about-intro"
             initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}>
-            6th semester ISE student at BIET, Davangere — building real products across full stack development,
+            7th semester ISE student at BIET, Davangere — building real products across full stack development,
             data analytics, and AI-powered cybersecurity. I learn by building.
           </motion.p>
         </div>

@@ -256,7 +256,7 @@ function Hero() {
         <motion.p className="hero-desc-text"
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.6 }}>
-          6th semester ISE student at BIET, Davangere — building full stack apps,
+          7th semester ISE student at BIET, Davangere — building full stack apps,
           AI-powered systems, and data-driven dashboards.
         </motion.p>
 
@@ -270,7 +270,7 @@ function Hero() {
         <motion.div className="hero-stats"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 2.2 }}>
-          <div className="stat"><span className="stat-num">9.08</span><span className="stat-label">CGPA</span></div>
+          <div className="stat"><span className="stat-num">9.04</span><span className="stat-label">CGPA</span></div>
           <div className="stat-divider" />
           <div className="stat"><span className="stat-num">2+</span><span className="stat-label">Internships</span></div>
           <div className="stat-divider" />

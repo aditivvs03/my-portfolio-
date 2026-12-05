@@ -6,10 +6,10 @@ const projects = [
   {
     num: "01",
     title: "AI Cyber Threat Detection",
-    desc: "Chrome extension using ensemble ML (Random Forest + XGBoost + LSTM) for pre-click URL detection. FastAPI backend on Render, React dashboard, SHAP explainability, Docker.",
-    tags: ["Python", "ML", "FastAPI", "React", "Docker"],
+    desc: "Chrome extension that checks URLs on hover using a calibrated Random Forest + XGBoost ensemble, with Gemini AI as a second reasoning layer. FastAPI backend, React dashboard, real-time email alerts. ~95.7% accuracy on 651K URLs.",
+    tags: ["Python", "ML", "FastAPI", "React","Gemini", "Docker"],
     type: "Final Year Project",
-    github: "https://github.com/aditivvs03"
+    github: "https://github.com/aditivvs03/cybershield"
   },
   {
     num: "02",
